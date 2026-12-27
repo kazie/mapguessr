@@ -1,0 +1,135 @@
+name: CI
+
+# Checks every pull request and every push to master. When all of it passes on master, the container image goes to
+# ghcr.io/kazie/mapguessr, tagged `latest` and with a version such as 2026.12.27-9de0f1a.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push to a pull request replaces the run. On master, an image is never cut off halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Format, lint, types, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  e2e:
+    name: Whole games in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # The server leaves out questions whose map file is missing, so three files are enough to play with. They are kept
+      # between runs: change the key to fetch newer ones.
+      - name: Map files from an earlier run
+        id: tiles
+        uses: actions/cache@v6
+        with:
+          path: data/tiles
+          key: tiles-1-world-sweden-stockholm
+      - name: Install pmtiles
+        if: steps.tiles.outputs.cache-hit != 'true'
+        env:
+          VERSION: 1.31.2
+          SHA256: 3ed7dbf4ec2e6dfe5e25b6f70d1ffc932729f93c86db353bf514dd71010a312f
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/pmtiles.tar.gz" \
+            "https://github.com/protomaps/go-pmtiles/releases/download/v${VERSION}/go-pmtiles_${VERSION}_Linux_x86_64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/pmtiles.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/pmtiles.tar.gz" -C "$RUNNER_TEMP/bin" pmtiles
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Cut out the map files
+        if: steps.tiles.outputs.cache-hit != 'true'
+        run: pnpm tiles world sweden stockholm
+
+      - run: pnpm test:e2e
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
+
+  image:
+    name: Container image
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/kazie/mapguessr
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version
+        id: version
+        run: echo "version=$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: mapguessr:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: The image starts and answers
+        run: |
+          docker run -d --name test -p 3000:3000 mapguessr:test
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors http://localhost:3000/api/health || {
+            docker logs test
+            exit 1
+          }
+      - uses: docker/login-action@v4
+        if: github.ref == 'refs/heads/master'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish
+        if: github.ref == 'refs/heads/master'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          provenance: false # one plain image instead of an index with an attestation
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
+          # nanoda reads the version label to show which tag `latest` is.
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+          cache-from: type=gha

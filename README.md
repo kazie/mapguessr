@@ -97,11 +97,13 @@ screen in every state.
 ## Self-hosting
 
 ```bash
-docker build -t mapguessr .
-docker run -d --name mapguessr -p 3000:3000 -v mapguessr-data:/data mapguessr
+docker run -d --name mapguessr -p 3000:3000 -v mapguessr-data:/data ghcr.io/kazie/mapguessr
 docker cp data/tiles mapguessr:/data/
 docker restart mapguessr
 ```
+
+Every change on `master` that passes the checks becomes a new image (amd64), tagged `latest` and with a version such as
+`2026.12.27-9de0f1a`. To build one yourself, run `docker build -t mapguessr .`.
 
 Then add the questions, now and whenever you have made new ones. Ones that are already there are
 skipped, except that a question you have retired since is retired there too:
@@ -126,7 +128,8 @@ pnpm check                      # formatting, lint, types and unit tests
 pnpm build && pnpm test:e2e     # whole games in a browser, with the made-up questions
 ```
 
-The end-to-end tests need the map files and a GPU, because the maps need WebGL 2.
+The end-to-end tests need map files, and a GPU because the maps need WebGL 2. With `CI=1` Chromium draws them in software
+instead, which is slower and doesn't work on NixOS.
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how the parts fit together.
 
 Map data © OpenStreetMap contributors, available under the [Open Database License](https://opendatacommons.org/licenses/odbl/).

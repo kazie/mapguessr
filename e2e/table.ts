@@ -68,8 +68,8 @@ export async function pin(page: Page, offset = 0): Promise<void> {
   await expect(async () => {
     const box = await canvas.boundingBox()
     if (!box) throw new Error('The map has no size')
-    await canvas.click({ position: { x: box.width / 2 + offset, y: box.height / 2 }, timeout: 1000 })
-    await expect(lockButton(page)).toBeEnabled({ timeout: 500 })
+    await canvas.click({ position: { x: box.width / 2 + offset, y: box.height / 2 }, timeout: 5000 })
+    await expect(lockButton(page)).toBeEnabled({ timeout: 2000 })
   }).toPass()
 }
 
