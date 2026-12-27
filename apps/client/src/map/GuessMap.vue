@@ -4,6 +4,7 @@ import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import { computed, shallowRef } from 'vue'
 import { pinColor, useTheme } from '@/themes/index.ts'
 import { PALETTES } from '@/themes/palettes.ts'
+import { aimCursor } from './aimCursor.ts'
 import { MAX_ZOOM } from './camera.ts'
 import { isLine, isPolygon } from './filters.ts'
 import { circleData, NOTHING } from './geojson.ts'
@@ -116,7 +117,7 @@ function dropAtCenter(event: KeyboardEvent): void {
     v-slot="{ map: created }"
     class="guess-map"
     :class="{ disabled }"
-    :style="{ '--mark-scale': scale }"
+    :style="{ '--mark-scale': scale, '--aim': aimCursor(cssColor) }"
     :map-style="style"
     :tileset="tilesetOf(frame)"
     :controls
@@ -138,7 +139,7 @@ function dropAtCenter(event: KeyboardEvent): void {
 
 <style scoped>
 .guess-map:not(.disabled) :deep(.maplibregl-canvas) {
-  cursor: crosshair;
+  cursor: var(--aim);
 }
 .own-pin {
   animation: drop 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
