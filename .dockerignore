@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+data
+.q-work
+.handoff
+.git
+.env
+.direnv
+test-results
+playwright-report
+*~
+questions*.json
