@@ -1,0 +1,722 @@
+[
+  {
+    "id": "eiffel-tower",
+    "question": "Where in Paris is the Eiffel Tower?",
+    "category": "landmarks",
+    "region": "europe",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "paris",
+    "place": {
+      "qid": "Q243",
+      "label": "Eiffel Tower",
+      "lat": 48.858296,
+      "lon": 2.294479,
+      "radiusKm": 0.1
+    },
+    "explanation": "It was built as the entrance to the 1889 World's Fair and was meant to stand for only 20 years.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "title": "Eiffel Tower",
+        "publisher": "Wikipedia",
+        "quote": "The Eiffel Tower is a lattice tower on the Champ de Mars in Paris, France.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "big-ben",
+    "question": "Where in London is Big Ben?",
+    "category": "landmarks",
+    "region": "europe",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "london",
+    "place": {
+      "qid": "Q41225",
+      "label": "Big Ben",
+      "lat": 51.50067,
+      "lon": -0.12457,
+      "radiusKm": 0.1
+    },
+    "explanation": "Big Ben is really the name of the great bell inside the clock tower.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Big_Ben",
+        "title": "Big Ben",
+        "publisher": "Wikipedia",
+        "quote": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower that stands at the north end of the Palace of Westminster in London, England.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "colosseum",
+    "question": "Where in Rome did gladiators fight in the Colosseum?",
+    "category": "history",
+    "region": "europe",
+    "difficulty": "easy",
+    "tone": "dark-history",
+    "frameId": "rome",
+    "place": {
+      "qid": "Q10285",
+      "label": "Colosseum",
+      "lat": 41.890277777778,
+      "lon": 12.492222222222,
+      "radiusKm": 0.1
+    },
+    "explanation": "Tens of thousands of spectators came to see fights between gladiators and with wild animals.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Colosseum",
+        "title": "Colosseum",
+        "publisher": "Wikipedia",
+        "quote": "The Colosseum is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "statue-of-liberty",
+    "question": "Where in New York does the Statue of Liberty stand?",
+    "category": "landmarks",
+    "region": "north-america",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "new-york",
+    "place": {
+      "qid": "Q9202",
+      "label": "Statue of Liberty",
+      "lat": 40.689209166667,
+      "lon": -74.044425277778,
+      "radiusKm": 0.2
+    },
+    "explanation": "France gave the statue to the United States. It was dedicated in 1886.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+        "title": "Statue of Liberty",
+        "publisher": "Wikipedia",
+        "quote": "The Statue of Liberty is a colossal neoclassical sculpture of a robed and crowned woman located on Liberty Island, part of New York City, in New York Harbor.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "vasa-museum",
+    "question": "Where in Stockholm can you see the warship Vasa?",
+    "category": "history",
+    "region": "nordics",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "stockholm",
+    "place": {
+      "qid": "Q901371",
+      "label": "Vasa Museum",
+      "lat": 59.32807,
+      "lon": 18.09139,
+      "radiusKm": 0.1
+    },
+    "explanation": "The Vasa sank on its maiden voyage in 1628 and was raised in 1961.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Vasa_Museum",
+        "title": "Vasa Museum",
+        "publisher": "Wikipedia",
+        "quote": "The Vasa Museum is a maritime museum in Stockholm, Sweden.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "mount-everest",
+    "question": "Where is Mount Everest, the world's highest mountain?",
+    "category": "landmarks",
+    "region": "asia",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q513",
+      "label": "Mount Everest",
+      "lat": 27.988055555555555,
+      "lon": 86.925,
+      "radiusKm": 10
+    },
+    "explanation": "The border between Nepal and China runs across its summit.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "title": "Mount Everest",
+        "publisher": "Wikipedia",
+        "quote": "Mount Everest is the highest mountain on Earth above sea level.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "taj-mahal",
+    "question": "Where in Asia is the Taj Mahal?",
+    "category": "culture-sport",
+    "region": "asia",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "asia",
+    "place": {
+      "qid": "Q9141",
+      "label": "Taj Mahal",
+      "lat": 27.175,
+      "lon": 78.04194444444444,
+      "radiusKm": 1
+    },
+    "explanation": "The emperor Shah Jahan had it built as a tomb for his wife Mumtaz Mahal.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+        "title": "Taj Mahal",
+        "publisher": "Wikipedia",
+        "quote": "The Taj Mahal is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra, Uttar Pradesh, India.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "angkor-wat",
+    "question": "Where in Asia is the temple of Angkor Wat?",
+    "category": "culture-sport",
+    "region": "asia",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "asia",
+    "place": {
+      "qid": "Q43473",
+      "label": "Angkor Wat",
+      "lat": 13.4125,
+      "lon": 103.86666666667,
+      "radiusKm": 2
+    },
+    "explanation": "It is on the flag of Cambodia, and is one of the largest religious monuments in the world.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+        "title": "Angkor Wat",
+        "publisher": "Wikipedia",
+        "quote": "Angkor Wat is a Theravada Buddhist temple complex, originally built as a Vaishnava Hindu temple, in Siem Reap, Cambodia.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "mount-fuji",
+    "question": "Where in Japan is Mount Fuji?",
+    "category": "landmarks",
+    "region": "asia",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "japan",
+    "place": {
+      "qid": "Q39231",
+      "label": "Mount Fuji",
+      "lat": 35.36055555555556,
+      "lon": 138.7275,
+      "radiusKm": 5
+    },
+    "explanation": "Japan's highest mountain is a volcano that last erupted in 1707.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+        "title": "Mount Fuji",
+        "publisher": "Wikipedia",
+        "quote": "Mount Fuji  is an active stratovolcano located on the Japanese island of Honshu, with a summit elevation of 3,776.24 m.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "hiroshima",
+    "question": "Where in Japan was the first atomic bomb dropped on a city?",
+    "category": "history",
+    "region": "asia",
+    "difficulty": "normal",
+    "tone": "dark-history",
+    "frameId": "japan",
+    "place": {
+      "qid": "Q231140",
+      "label": "Hiroshima Peace Memorial",
+      "lat": 34.395555555556,
+      "lon": 132.45361111111,
+      "radiusKm": 3
+    },
+    "explanation": "The bomb was dropped on 6 August 1945. The ruined dome near the centre was kept as a memorial.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial",
+        "title": "Hiroshima Peace Memorial",
+        "publisher": "Wikipedia",
+        "quote": "The Hiroshima Peace Memorial , originally the Hiroshima Prefectural Industrial Promotion Hall, and now commonly called the Genbaku Dome, Atomic Bomb Dome or A-Bomb Dome , is part of Hiroshima Peace Memorial Park in Hiroshima, Japan, and was designated a UNESCO World Heritage Site in 1996.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "fukushima",
+    "question": "Where in Japan did a nuclear power plant melt down after the tsunami of 2011?",
+    "category": "history",
+    "region": "asia",
+    "difficulty": "normal",
+    "tone": "dark-recent",
+    "frameId": "japan",
+    "place": {
+      "qid": "Q114295",
+      "label": "Fukushima Daiichi Nuclear Power Plant",
+      "lat": 37.42138889,
+      "lon": 141.0325,
+      "radiusKm": 5
+    },
+    "explanation": "The tsunami flooded the emergency generators, so the reactors could no longer be cooled.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Fukushima_Daiichi_Nuclear_Power_Plant",
+        "title": "Fukushima Daiichi Nuclear Power Plant",
+        "publisher": "Wikipedia",
+        "quote": "The Fukushima Daiichi Nuclear Power Plant  is a disabled nuclear power plant located on a 350-hectare (860-acre) site in the towns of Ōkuma and Futaba in Fukushima Prefecture, Japan.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "chernobyl",
+    "question": "Where in Europe did the Chernobyl nuclear disaster happen?",
+    "category": "history",
+    "region": "europe",
+    "difficulty": "hard",
+    "tone": "dark-recent",
+    "frameId": "europe",
+    "place": {
+      "qid": "Q215419",
+      "label": "Chernobyl Nuclear Power Plant",
+      "lat": 51.389553,
+      "lon": 30.099147,
+      "radiusKm": 10
+    },
+    "explanation": "Reactor 4 exploded during a safety test on 26 April 1986.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Chernobyl_Nuclear_Power_Plant",
+        "title": "Chernobyl Nuclear Power Plant",
+        "publisher": "Wikipedia",
+        "quote": "The Chernobyl Nuclear Power Plant (ChNPP) is a former nuclear power plant undergoing decommissioning.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "pompeii",
+    "question": "Where in Italy was Pompeii buried by a volcano?",
+    "category": "history",
+    "region": "europe",
+    "difficulty": "normal",
+    "tone": "dark-history",
+    "frameId": "italy",
+    "place": {
+      "qid": "Q43332",
+      "label": "Pompeii",
+      "lat": 40.75055555555556,
+      "lon": 14.489722222222222,
+      "radiusKm": 2
+    },
+    "explanation": "Vesuvius buried the town in ash and pumice in the year 79.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Pompeii",
+        "title": "Pompeii",
+        "publisher": "Wikipedia",
+        "quote": "Pompeii was a city in what is now the municipality of Pompei, near Naples, in the Campania region of Italy.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "tower-of-pisa",
+    "question": "Where in Italy is the Leaning Tower of Pisa?",
+    "category": "landmarks",
+    "region": "europe",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "italy",
+    "place": {
+      "qid": "Q39054",
+      "label": "Leaning Tower of Pisa",
+      "lat": 43.72301,
+      "lon": 10.396624,
+      "radiusKm": 1
+    },
+    "explanation": "The tower began to lean while it was still being built, because the ground is soft on one side.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+        "title": "Leaning Tower of Pisa",
+        "publisher": "Wikipedia",
+        "quote": "The Leaning Tower of Pisa, or simply the Tower of Pisa, is the campanile, or freestanding bell tower, of Pisa Cathedral.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "mont-saint-michel",
+    "question": "Where in France is the island abbey of Mont-Saint-Michel?",
+    "category": "landmarks",
+    "region": "europe",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "france",
+    "place": {
+      "qid": "Q20892",
+      "label": "Mont-Saint-Michel",
+      "lat": 48.635833333333,
+      "lon": -1.5102777777778,
+      "radiusKm": 1
+    },
+    "explanation": "At high tide the sea surrounds the island. At low tide you can walk across the bay.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Mont-Saint-Michel",
+        "title": "Mont-Saint-Michel",
+        "publisher": "Wikipedia",
+        "quote": "Mont-Saint-Michel is a tidal island and mainland commune in Normandy, France.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "le-mans",
+    "question": "Where in France is the 24 Hours of Le Mans raced?",
+    "category": "culture-sport",
+    "region": "europe",
+    "difficulty": "hard",
+    "tone": "light",
+    "frameId": "france",
+    "place": {
+      "qid": "Q174090",
+      "label": "Circuit de la Sarthe",
+      "lat": 47.949861111111,
+      "lon": 0.20753055555556,
+      "radiusKm": 5
+    },
+    "explanation": "The race was first held in 1923, partly on roads that are open to normal traffic the rest of the year.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe",
+        "title": "Circuit de la Sarthe",
+        "publisher": "Wikipedia",
+        "quote": "The Circuit de la Sarthe, known for its Circuit des 24 Heures du Mans variation after the 24-hour semi-permanent circuit, located in Le Mans, Sarthe, France, is a permanent auto sport circuit.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "icehotel",
+    "question": "Where in Sweden is the original Icehotel rebuilt every winter?",
+    "category": "odd",
+    "region": "nordics",
+    "difficulty": "hard",
+    "tone": "light",
+    "frameId": "sweden",
+    "place": {
+      "qid": "Q3139943",
+      "label": "Icehotel in Jukkasjärvi",
+      "lat": 67.849722,
+      "lon": 20.594444,
+      "radiusKm": 5
+    },
+    "explanation": "The hotel is built from snow and blocks of ice from the river Torne.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Icehotel_(Jukkasj%C3%A4rvi)",
+        "title": "Icehotel (Jukkasjärvi)",
+        "publisher": "Wikipedia",
+        "quote": "The Icehotel is a hotel in northern Sweden, about 17 kilometers from Kiruna.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "legoland",
+    "question": "Where in the Nordics is the original Legoland?",
+    "category": "culture-sport",
+    "region": "nordics",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "nordics",
+    "place": {
+      "qid": "Q1063513",
+      "label": "Legoland Billund",
+      "lat": 55.73555556,
+      "lon": 9.12611111,
+      "radiusKm": 2
+    },
+    "explanation": "It opened in 1968 next to the first Lego factory.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Legoland_Billund_Resort",
+        "title": "Legoland Billund Resort",
+        "publisher": "Wikipedia",
+        "quote": "Legoland Billund Resort, the original Legoland park, opened on 7 June 1968 in Billund, Denmark.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "great-pyramid",
+    "question": "Where is the Great Pyramid of Giza?",
+    "category": "history",
+    "region": "africa",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q37200",
+      "label": "Great Pyramid of Giza",
+      "lat": 29.97915,
+      "lon": 31.13422,
+      "radiusKm": 2
+    },
+    "explanation": "It was the tallest structure made by people for more than 3,800 years.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "title": "Great Pyramid of Giza",
+        "publisher": "Wikipedia",
+        "quote": "The Great Pyramid of Giza is the largest of the Egyptian pyramids and the most famous landmark of the Giza pyramid complex in Giza, Egypt.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "robben-island",
+    "question": "On which island was Nelson Mandela held for 18 of his 27 years in prison?",
+    "category": "history",
+    "region": "africa",
+    "difficulty": "hard",
+    "tone": "dark-recent",
+    "frameId": "world",
+    "place": {
+      "qid": "Q192493",
+      "label": "Robben Island",
+      "lat": -33.805,
+      "lon": 18.37,
+      "radiusKm": 3
+    },
+    "explanation": "He was moved to a prison on the mainland in 1982 and released in 1990.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Robben_Island",
+        "title": "Robben Island",
+        "publisher": "Wikipedia",
+        "quote": "Robben Island is an island in Table Bay, 6.9 kilometers west of the coast of Bloubergstrand, north of Cape Town, South Africa.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "machu-picchu",
+    "question": "Where is the Inca city of Machu Picchu?",
+    "category": "landmarks",
+    "region": "south-america",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q676203",
+      "label": "Machu Picchu",
+      "lat": -13.163333333333334,
+      "lon": -72.54555555555555,
+      "radiusKm": 3
+    },
+    "explanation": "The city was built in the 15th century on a ridge high in the Andes.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+        "title": "Machu Picchu",
+        "publisher": "Wikipedia",
+        "quote": "Machu Picchu is a 15th-century Inca citadel located in the Eastern Cordillera of southern Peru on a mountain ridge at 2,430 meters (7,970 ft).",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "sydney-opera-house",
+    "question": "Where is the Sydney Opera House?",
+    "category": "culture-sport",
+    "region": "oceania",
+    "difficulty": "easy",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q45178",
+      "label": "Sydney Opera House",
+      "lat": -33.857058,
+      "lon": 151.214897,
+      "radiusKm": 1
+    },
+    "explanation": "The Danish architect Jørn Utzon won the competition to design it in 1957.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+        "title": "Sydney Opera House",
+        "publisher": "Wikipedia",
+        "quote": "The Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "easter-island",
+    "question": "Where are the giant stone heads called moai?",
+    "category": "odd",
+    "region": "oceania",
+    "difficulty": "hard",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q14452",
+      "label": "Easter Island",
+      "lat": -27.12,
+      "lon": -109.35,
+      "radiusKm": 15
+    },
+    "explanation": "Most of the nearly 1,000 statues have bodies too, some of them buried up to the neck.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Easter_Island",
+        "title": "Easter Island",
+        "publisher": "Wikipedia",
+        "quote": "Easter Island is an island and special territory of Chile in the southeastern Pacific Ocean, at the southeasternmost point of the Polynesian Triangle in Oceania.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  },
+  {
+    "id": "north-pole",
+    "question": "Where is the North Pole, where every direction is south?",
+    "category": "odd",
+    "region": "oceans",
+    "difficulty": "normal",
+    "tone": "light",
+    "frameId": "world",
+    "place": {
+      "qid": "Q934",
+      "label": "North Pole",
+      "lat": 90,
+      "lon": 0,
+      "radiusKm": 20
+    },
+    "explanation": "There is no land under it, only sea ice on water that is more than 4,000 metres deep.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/North_Pole",
+        "title": "North Pole",
+        "publisher": "Wikipedia",
+        "quote": "The North Pole, also known as the Geographic North Pole or Terrestrial North Pole, is the point in the Northern Hemisphere where the Earth's axis of rotation meets its surface.",
+        "accessed": "2026-12-27"
+      }
+    ],
+    "verification": {
+      "verifiedAt": "2026-12-27T00:00:00Z",
+      "notes": "A test question: the coordinates are from Wikidata, nothing else was checked."
+    }
+  }
+]
