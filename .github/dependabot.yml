@@ -1,0 +1,40 @@
+version: 2
+updates:
+  # The whole pnpm workspace. All minor and patch updates come in one PR, majors in one each.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # pnpm refuses versions published less than a day ago. Security updates skip the cooldown.
+    cooldown:
+      default-days: 2
+    # Also the packages that ours depend on, so that the whole lockfile stays current.
+    allow:
+      - dependency-type: all
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # vue-tsc and typescript-eslint need the compiler API of TypeScript 6. Drop this once both support 7.
+      - dependency-name: typescript
+        versions: ['7.x']
+
+  # The dev shell (flake.lock). Its Playwright browsers must fit the @playwright/test version in package.json, so
+  # run the browser tests before merging an update of either.
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+
+  # The Node image of the container. Daily, so that a security release arrives within a day.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: daily
+    ignore:
+      # The Node major is a deliberate choice, made by hand.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
