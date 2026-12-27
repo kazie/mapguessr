@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+flake.lock
+dist
+data
+.handoff
+.q-work
+apps/client/public
+test-results
+playwright-report

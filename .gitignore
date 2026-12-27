@@ -1,0 +1,16 @@
+node_modules
+dist
+*.local
+.env
+*.tsbuildinfo
+coverage
+/data/
+/.q-work/
+/.handoff/
+test-results/
+playwright-report/
+.direnv/
+*~
+/questions*.json
+/.claude/scheduled_tasks.lock
+/.claude/settings.local.json

@@ -1,0 +1,39 @@
+{
+  "name": "mapguessr",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @mapguessr/server --filter @mapguessr/client dev",
+    "dev:lan": "pnpm --parallel --filter @mapguessr/server --filter @mapguessr/client dev:lan",
+    "build": "pnpm --filter @mapguessr/client build",
+    "start": "node apps/server/src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "type-check": "tsc -p packages/shared && tsc -p apps/server && tsc -p scripts && pnpm --filter @mapguessr/client type-check",
+    "tiles": "node scripts/tiles.ts",
+    "q": "node scripts/questions-cli.ts",
+    "grow": "node scripts/grow.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "check": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
