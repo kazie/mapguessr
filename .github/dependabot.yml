@@ -1,3 +1,5 @@
+# CI merges these pull requests by itself once its checks pass (the auto-merge job in ci.yml). npm majors and updates of
+# the workflows wait for a merge by hand.
 version: 2
 updates:
   # The whole pnpm workspace. All minor and patch updates come in one PR, majors in one each.
@@ -13,16 +15,21 @@ updates:
     allow:
       - dependency-type: all
     groups:
+      # On its own, because it waits when it can't use the browser of the dev shell. The rest needn't wait with it.
+      playwright:
+        patterns: ['@playwright/*', playwright, playwright-core]
+        update-types: [minor, patch]
       npm:
         patterns: ['*']
+        exclude-patterns: ['@playwright/*', playwright, playwright-core]
         update-types: [minor, patch]
     ignore:
       # vue-tsc and typescript-eslint need the compiler API of TypeScript 6. Drop this once both support 7.
       - dependency-name: typescript
         versions: ['7.x']
 
-  # The dev shell (flake.lock). Its Playwright browsers must fit the @playwright/test version in package.json, so
-  # run the browser tests before merging an update of either.
+  # The dev shell (flake.lock). Its browser must work with the @playwright/test version in package.json. The dev-shell
+  # job in ci.yml checks that for updates of either.
   - package-ecosystem: nix
     directory: /
     schedule:

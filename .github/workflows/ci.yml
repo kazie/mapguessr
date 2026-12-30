@@ -1,7 +1,8 @@
 name: CI
 
 # Checks every pull request and every push to master. When all of it passes on master, the container image goes to
-# ghcr.io/kazie/mapguessr, tagged `latest` and with a version such as 2026.12.27-9de0f1a.
+# ghcr.io/kazie/mapguessr, tagged `latest` and with a version such as 2026.12.27-9de0f1a. When it passes on a pull request
+# from Dependabot, that gets merged.
 
 on:
   push:
@@ -80,6 +81,32 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  # The other jobs don't use the Nix dev shell. Its browser is often a little older or newer than the one Playwright was
+  # made for, which works until they are too far apart.
+  dev-shell:
+    name: Playwright can use the browser of the dev shell
+    if: >-
+      startsWith(github.head_ref, 'dependabot/nix/') ||
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/playwright')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix develop -c pnpm install --frozen-lockfile
+      - name: Open a page the way the tests do
+        run: |
+          nix develop -c node --input-type=module -e "
+            import { chromium } from '@playwright/test'
+            import config from './playwright.config.ts'
+            const { channel, launchOptions } = config.use
+            const browser = await chromium.launch({ channel, ...launchOptions })
+            const page = await browser.newPage()
+            await page.setContent('<h1>Hello</h1>')
+            await page.getByRole('heading', { name: 'Hello' }).click()
+            await browser.close()
+          "
+
   image:
     name: Container image
     needs: [check, e2e]
@@ -133,3 +160,42 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ steps.version.outputs.version }}
           cache-from: type=gha
+
+  auto-merge:
+    name: Merge the update from Dependabot
+    needs: [image, dev-shell]
+    # dev-shell is skipped for most updates, which would skip this job too without the !cancelled().
+    if: >-
+      !cancelled() &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]' &&
+      needs.image.result == 'success' &&
+      contains(fromJSON('["success", "skipped"]'), needs.dev-shell.result)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write # to start the run on master
+    steps:
+      - name: What is updated
+        id: update
+        uses: dependabot/fetch-metadata@v3
+      # Left for a merge by hand: workflow files, which GITHUB_TOKEN may not change, and npm majors. A group can count as
+      # major because of a package that ours depend on, but dependabot.yml keeps our own majors out of the groups.
+      - name: Merge
+        if: >-
+          steps.update.outputs.package-ecosystem != '' &&
+          steps.update.outputs.package-ecosystem != 'github_actions' &&
+          (steps.update.outputs.dependency-group != '' ||
+          steps.update.outputs.update-type != 'version-update:semver-major')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        # A merge with GITHUB_TOKEN doesn't start the run on master that publishes the image, so start it here.
+        run: |
+          gh pr merge "$PR" --merge --match-head-commit "$HEAD"
+          gh workflow run ci.yml --ref master
