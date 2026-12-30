@@ -12,7 +12,7 @@
   "dependencies": {
     "@hono/node-server": "^2.2.0",
     "@mapguessr/shared": "workspace:*",
-    "hono": "^5.0.5",
+    "hono": "^5.0.6",
     "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
