@@ -1,3 +1,4 @@
+import { existsSync, globSync } from 'node:fs'
 import { defineConfig } from '@playwright/test'
 
 const PORT = 3190
@@ -8,6 +9,26 @@ const SOFTWARE = !!process.env.CI
 const WEBGL = SOFTWARE
   ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   : ['--use-angle=gl-egl', '--ignore-gpu-blocklist']
+
+/**
+ * The browser of the Nix dev shell, whichever build it is: Playwright only looks for the exact build it was made for, and
+ * nixpkgs gets that one later. Undefined without the dev shell, and then Playwright uses the browser it downloaded.
+ */
+const { PLAYWRIGHT_BROWSERS_PATH: BROWSERS, PLAYWRIGHT_MESA: MESA } = process.env
+// In two steps, because a glob doesn't look inside the links that Nix makes.
+const [NIX_BUILD] = BROWSERS?.startsWith('/nix/') ? globSync(`${BROWSERS}/chromium-*`) : []
+const [NIX_CHROMIUM] = NIX_BUILD ? globSync(`${NIX_BUILD}/chrome-*/chrome`) : []
+
+/** That browser looks for graphics drivers where only NixOS has them. Elsewhere it gets the ones from Nix. */
+const NIX_DRIVERS =
+  NIX_CHROMIUM && MESA && !existsSync('/run/opengl-driver')
+    ? {
+        ...process.env,
+        __EGL_VENDOR_LIBRARY_DIRS: `${MESA}/share/glvnd/egl_vendor.d`,
+        LIBGL_DRIVERS_PATH: `${MESA}/lib/dri`,
+        GBM_BACKENDS_PATH: `${MESA}/lib/gbm`,
+      }
+    : undefined
 
 /** Runs the built client on the real server with the made-up questions. Needs `pnpm build` and `pnpm tiles` first. */
 export default defineConfig({
@@ -20,7 +41,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // The full browser instead of the headless shell, for its WebGL 2.
     channel: 'chromium',
-    launchOptions: { args: WEBGL },
+    launchOptions: { args: WEBGL, executablePath: NIX_CHROMIUM, env: NIX_DRIVERS },
     actionTimeout: SOFTWARE ? 30_000 : 10_000,
     trace: 'retain-on-failure',
   },

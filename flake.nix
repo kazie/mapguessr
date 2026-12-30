@@ -30,6 +30,10 @@
             }}";
             PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+          }
+          // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux {
+            # Graphics drivers for that browser on other systems than NixOS (see playwright.config.ts)
+            PLAYWRIGHT_MESA = "${pkgs.mesa}";
           };
         };
       });
